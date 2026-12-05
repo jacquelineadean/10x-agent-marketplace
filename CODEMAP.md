@@ -81,7 +81,7 @@ chronicle's own code lives under `plugins/chronicle/src/chronicle/`:
 | `plugins/chronicle/examples/` | worked examples with invented data: `keystone/` (status page), `onboarding/` (handbook with a widget), `quarterly/`, `field-guide/` (tour, rooms, panorama with rigs, notes, holes), and the animations `animation-diagram/` and `animation-scene/` |
 | `plugins/chronicle/widgets/` | the bundled widget library: `order-drill/`, `match-drill/`, `sort-drill/`, `flash-drill/`, each a `widget.js`, `widget.css` and `widget.json` |
 | `plugins/chronicle/tests/` | pytest suite, run from the repo root with `uv run pytest` |
-| `plugins/chronicle/evals/` | `claude plugin eval` cases: one folder per case with `prompt.md`, `graders/` and, for the safety case, `case.yaml` and `setup.sh` |
+| `plugins/chronicle/evals/` | `claude plugin eval` cases: one folder per case with `prompt.md`, `graders/` and, where a case seeds its workspace, `case.yaml` and `setup.sh` |
 
 blueprint's code lives under `plugins/blueprint/src/blueprint/`, beside links to the engine and to `packages/sources`:
 

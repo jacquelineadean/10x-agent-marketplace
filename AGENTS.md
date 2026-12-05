@@ -29,7 +29,7 @@ uv run mypy plugins/blueprint/src/blueprint
 claude plugin validate .                   # marketplace and plugin manifests
 .github/scripts/check-versions.sh          # plugin.json, marketplace.json and release manifest agree
 claude --plugin-dir plugins/impact-review  # try one plugin in a session
-TMPDIR=~/chronicle-eval-tmp claude plugin eval plugins/chronicle --scaffold --allow-tools Bash Write Edit --tag smoke --ablation none  # chronicle evals: model calls on your plan or API bill, see its README
+# chronicle evals (model calls on your plan or API bill): plugins/chronicle/README.md, Evals
 ```
 All four checks must pass before "done". CI (`.github/workflows/ci.yml`) runs the same checks on every PR.
 

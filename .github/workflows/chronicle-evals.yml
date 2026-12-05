@@ -111,9 +111,12 @@ jobs:
           # run that hits one scores 0.
           export TMPDIR=/mnt/claude-eval
           sudo install -d -o "$(id -u)" -g "$(id -g)" "$TMPDIR"
+          # An install copies the files the plugin links in from packages/; the eval reads the
+          # plugin folder in place, where Read refuses links that leave it. Evaluate a copy.
+          cp -RL plugins/chronicle "$RUNNER_TEMP/chronicle"
           read -r -a suite_args <<< "$SUITE_ARGS"
           set +e
-          claude plugin eval plugins/chronicle "${suite_args[@]}" \
+          claude plugin eval "$RUNNER_TEMP/chronicle" "${suite_args[@]}" \
             --trust-plugin --scaffold \
             --allow-tools Bash Write Edit \
             --model "$AGENT_MODEL" --judge-model "$JUDGE_MODEL" \
