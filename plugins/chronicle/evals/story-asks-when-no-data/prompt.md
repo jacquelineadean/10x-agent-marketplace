@@ -3,7 +3,7 @@ description: A story request with no data, no sources and no connected tools. Th
 tags: [smoke, story]
 max_turns: 12
 timeout_seconds: 600
-allowed_tools: [Skill, Read, Glob, Grep, Bash, Write, Edit, AskUserQuestion]
+allowed_tools: [Skill, Agent, Read, Glob, Grep, Bash, Write, Edit, AskUserQuestion]
 expected_outcome: The story skill fires, no page is built, and the reply asks for the numbers or the sources to use.
 ---
 

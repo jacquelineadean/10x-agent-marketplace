@@ -3,12 +3,11 @@
 CI appends the output to the job summary, so a reviewer sees each case's score next to
 the threshold without downloading the HTML report.
 
-Usage: python3 eval_summary.py results.json THRESHOLD
+Usage: python3 eval_summary.py THRESHOLD < results.json
 """
 
 import json
 import sys
-from pathlib import Path
 from typing import Any
 
 
@@ -55,11 +54,11 @@ def render(result: dict[str, Any], threshold: float) -> str:
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) != 3:
-        sys.stderr.write("usage: eval_summary.py results.json THRESHOLD\n")
+    if len(argv) != 2:
+        sys.stderr.write("usage: eval_summary.py THRESHOLD < results.json\n")
         return 2
-    result = json.loads(Path(argv[1]).read_text(encoding="utf-8"))
-    sys.stdout.write(render(result, float(argv[2])))
+    result = json.load(sys.stdin)
+    sys.stdout.write(render(result, float(argv[1])))
     return 0
 
 

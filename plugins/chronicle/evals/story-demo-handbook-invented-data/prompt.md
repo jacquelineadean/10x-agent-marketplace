@@ -3,7 +3,7 @@ description: A demonstration onboarding handbook with invented data. Checks that
 tags: [full, story]
 max_turns: 120
 timeout_seconds: 2400
-allowed_tools: [Skill, Read, Glob, Grep, Bash, Write, Edit, TodoWrite]
+allowed_tools: [Skill, Agent, Read, Glob, Grep, Bash, Write, Edit, TodoWrite]
 expected_outcome: chronicle-runs/spoke-demo/build/artifact.html exists; the byline and colophon say the data is invented; the page has a quiz or checklist block.
 ---
 

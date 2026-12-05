@@ -3,7 +3,7 @@ description: A full status page built from pasted notes. Checks the run folder, 
 tags: [full, story]
 max_turns: 120
 timeout_seconds: 2400
-allowed_tools: [Skill, Read, Glob, Grep, Bash, Write, Edit, TodoWrite]
+allowed_tools: [Skill, Agent, Read, Glob, Grep, Bash, Write, Edit, TodoWrite]
 expected_outcome: chronicle-runs/fare-app/build/artifact.html exists; story.json shows numbers only as tokens; facts.json computes the shares in its derive table and holds no budget figure.
 ---
 
