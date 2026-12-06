@@ -67,7 +67,8 @@ Four worked examples ship with the plugin, all with invented data:
 ## Animations
 
 `/chronicle:animation` makes one animation that plays outside a story page. Three kinds
-share one timeline, stage and theme (technical architecture diagrams moved to blueprint):
+share one timeline, stage and theme (technical architecture diagrams moved to blueprint;
+asked for one, the skill builds nothing, names blueprint and gives its install line):
 
 - **`diagram`**: an SVG drawing in the story diagram format, played by id: parts appear,
   lines draw, packets run, the rest dims. A story page's diagram plays as it is.

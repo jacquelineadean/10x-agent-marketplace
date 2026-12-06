@@ -20,7 +20,11 @@ Three kinds share the timeline, the stage (title, captions, step bar) and the th
 
 Pick `scene` when a picture carries the point better than a chart, and `diagram` when the
 user has a drawing or the figure is not boxes and links. Software made of parts that talk
-to each other is blueprint's: its `tad` kind lays out and routes the parts in code.
+to each other is blueprint's: its `tad` kind lays out and routes the parts in code. For an
+architecture, a request or event flow, a sequence diagram or an ERD, build nothing here:
+say blueprint makes it and give its install line,
+`/plugin install blueprint@10x-agent-marketplace`. Draw it as a `diagram` only when the
+user then asks for a hand-drawn figure.
 
 ## 1. Settle the brief
 
