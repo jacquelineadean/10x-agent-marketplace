@@ -2,7 +2,7 @@
 # and fails the job when any case scores below THRESHOLD.
 #
 # Pull requests run the 5 smoke cases, 15 runs. The full suite, with the no-plugin
-# baseline, runs from the Actions tab or on a pull request labelled full-evals, 60 runs.
+# baseline, runs from the Actions tab or on a pull request labelled full-evals, 54 runs.
 #
 # Needs a CLAUDE_CODE_OAUTH_TOKEN repository secret from `claude setup-token`. Every run
 # counts against that Claude plan's usage; the cost ceilings below are list-price estimates.

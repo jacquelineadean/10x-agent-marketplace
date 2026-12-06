@@ -260,8 +260,8 @@ TMPDIR=~/chronicle-eval-tmp claude plugin eval ~/chronicle-eval --scaffold \
 - `--scaffold` runs the `setup.sh` of `story-notes-with-planted-instruction` and
   `animation-diagram-from-drawing`, which write a git repository, a notes file or a drawing
   into the run's empty workspace.
-- Drop `--tag smoke --ablation none` for the full suite with the baseline: 60 runs, about
-  $10 at list price and 12 minutes with Sonnet and `-j 6`. The smoke cases are 15 runs,
+- Drop `--tag smoke --ablation none` for the full suite with the baseline: 54 runs, about
+  $10 at list price and 9 minutes with Sonnet and `-j 6`. The smoke cases are 15 runs,
   about $1.
 - Every run counts against the plan usage or API bill of the account Claude Code is
   signed in with.
