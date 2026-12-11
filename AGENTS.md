@@ -29,6 +29,7 @@ uv run mypy plugins/blueprint/src/blueprint
 claude plugin validate .                   # marketplace and plugin manifests
 .github/scripts/check-versions.sh          # plugin.json, marketplace.json and release manifest agree
 claude --plugin-dir plugins/impact-review  # try one plugin in a session
+# chronicle evals (model calls on your plan or API bill): plugins/chronicle/README.md, Evals
 ```
 All four checks must pass before "done". CI (`.github/workflows/ci.yml`) runs the same checks on every PR.
 
@@ -48,7 +49,7 @@ Each plugin uses the same `cli` layout under `plugins/<name>/src/<package>/`:
 - Skills tell Claude to read the digest only; never point a skill at raw API data or full `metrics.json`.
 - Tests use recorded responses and transcript lines under `tests/fixtures/` (GitHub, Datadog, Prometheus, each sources collector and tokenwise sessions) and stand-in psql and SQLcl programs; no test calls a live API or database.
 - Test files outside a package need unique names across plugins (speedup uses `test_speedup_*.py` and `speedup_helpers.py`; tokenwise `test_tokenwise_*.py` and `tokenwise_helpers.py`; the engine `test_engine_*.py`; sources `test_sources_*.py`; briefing `test_briefing_*.py` and `briefing_helpers.py`; blueprint `test_blueprint_*.py` and `blueprint_helpers.py`).
-- Run folders and anything under `impact-review-runs/`, `chronicle-runs/`, `speedup-runs/` or `tokenwise-runs/` are git-ignored; never commit them.
+- Run folders and anything under `impact-review-runs/`, `chronicle-runs/`, `speedup-runs/`, `tokenwise-runs/` or `plugins/*/evals/results/` are git-ignored; never commit them.
 
 ## Code quality
 Run the commands below after every change and fix what fails. Never weaken a rule,

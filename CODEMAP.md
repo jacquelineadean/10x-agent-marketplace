@@ -49,6 +49,7 @@ Secrets: read from environment variables; locally from `.env` (git-ignored); nam
 ## Notes
 
 - `.github/` holds CI and release automation, outside the plugin code: `workflows/` (`ci.yml`, `pr-lint.yml`, `release.yml`, the reusable `release-please.yml`), `scripts/check-versions.sh`, `release-kit/` (files other repos copy), the PR template, issue forms, CODEOWNERS and `dependabot.yml`. RELEASING.md describes them.
+- `.github/workflows/chronicle-evals.yml` runs the chronicle evals in CI; `.github/scripts/eval_summary.py` turns their result document into the job summary table.
 - Import rules: `core` imports nothing outside itself; `connectors` and `entrypoints` import `core` and `config`; only `__main__.py` imports both `connectors` and `entrypoints`.
 - The facts above describe `plugins/impact-review` only. chronicle's code lives in two places. The shared engine follows the cli layout under `packages/chronicle-engine/src/chronicle_engine/`, and each plugin that uses it links that folder into its own `src/`:
 
@@ -80,6 +81,7 @@ chronicle's own code lives under `plugins/chronicle/src/chronicle/`:
 | `plugins/chronicle/examples/` | worked examples with invented data: `keystone/` (status page), `onboarding/` (handbook with a widget), `quarterly/`, `field-guide/` (tour, rooms, panorama with rigs, notes, holes), and the animations `animation-diagram/` and `animation-scene/` |
 | `plugins/chronicle/widgets/` | the bundled widget library: `order-drill/`, `match-drill/`, `sort-drill/`, `flash-drill/`, each a `widget.js`, `widget.css` and `widget.json` |
 | `plugins/chronicle/tests/` | pytest suite, run from the repo root with `uv run pytest` |
+| `plugins/chronicle/evals/` | `claude plugin eval` cases: one folder per case with `prompt.md`, `graders/` and, where a case seeds its workspace, `case.yaml` and `setup.sh` |
 
 blueprint's code lives under `plugins/blueprint/src/blueprint/`, beside links to the engine and to `packages/sources`:
 
